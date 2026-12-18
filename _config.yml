@@ -11,3 +11,8 @@ plugins:
   - jekyll-sitemap
 permalink: /:year/:month/:title/
 timezone: Asia/Seoul
+defaults:
+  - scope:
+      path: "google47d22419ac1bc431.html"
+    values:
+      sitemap: false
