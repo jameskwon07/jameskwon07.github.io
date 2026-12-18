@@ -2,7 +2,7 @@
 layout: post
 title: "Can History Be Simulated? A Weekly Experiment"
 description: "A weekly experiment log: small simulations of history, starting with a few variables and a few injected events, and an honest look at what comes out."
-date: 2026-12-19
+date: 2026-12-19 00:00:00 +0900
 ---
 
 This started because I wanted to simulate a person.

@@ -11,3 +11,4 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 permalink: /:year/:month/:title/
+timezone: Asia/Seoul
