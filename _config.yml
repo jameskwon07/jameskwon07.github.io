@@ -1,30 +1,13 @@
-title: "Coding Bridge"
-description: "제 눈으로 보고, AI에게 물어봅니다."
-url: "https://codingbridge.blog"
-author: "James Kwon"
-lang: ko
-
-# Theme
-remote_theme: pages-themes/minimal@v0.2.0
+title: "Simulating History"
+description: "A weekly experiment log: running small simulations of history and writing down what happens."
+author:
+  name: "James Kwon"
+url: "https://jameskwon07.github.io"
+baseurl: ""
+lang: en
+theme: minima
 plugins:
-  - jekyll-remote-theme
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-
-# Permalink
-permalink: /:year/:month/:day/:title/
-
-# Collections
-future: true
-markdown: kramdown
-highlighter: rouge
-
-# SEO
-google_site_verification: luOCqk7affdVSb9P9MdGCJAobhXntULF1sNcee2uyhI
-twitter:
-  username: jameskwon07
-github:
-  username: jameskwon07
-
-google_analytics: G-L8X793D76H
+permalink: /:year/:month/:title/
