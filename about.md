@@ -11,7 +11,9 @@ I used to build games and apps. Then I lost interest in software development and
 
 Building satellites taught me how much simulation matters. The environment on the ground is different from the environment in space, so we needed simulation.
 
-Then I became interested in health, and I came to think that a person, too, is a complex organism that is in a sense being simulated by a system of hormones. But a person does not live alone. We live among many different people. Isn't there some mechanism behind how that developed, too?
+Then I became interested in health, and I came to think that if a person works by rules inside a system of hormones, a person could be simulated. I think that work belongs to biotechnology.
+
+But a person does not live alone. We live among many different people. So aren't there rules at work in the relationships between people, too? That is what I want to look for with simulation.
 
 So I want to understand, one simulation at a time, how society and politics develop. That is why I am studying simulation and trying to build my own.
 
