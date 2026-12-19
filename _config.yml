@@ -21,3 +21,5 @@ defaults:
       type: "posts"
     values:
       author: "James Kwon"
+header_pages:
+  - about.md
