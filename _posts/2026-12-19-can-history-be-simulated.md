@@ -16,3 +16,5 @@ To find out, I am going to run experiments.
 I will start small: a few variables, a few specific events injected into the simulation, and a look at what comes out.
 
 I will write one post a week. I don't know what the results will be.
+
+*Next: [Why Was I Improving Someone Else's Simulation? A Change of Direction]({% post_url 2026-12-19-why-was-i-improving-someone-elses-simulation %})*

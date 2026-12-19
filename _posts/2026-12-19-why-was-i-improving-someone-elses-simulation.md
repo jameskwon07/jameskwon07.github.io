@@ -29,3 +29,5 @@ To design and run a simulation of my own, I need to study how these ones were bu
 I will study not only population and history simulations but simulation in general, to learn how to design one myself.
 
 *The two simulations I have run so far: NADSM ([Bennett 2022, PLOS ONE](https://doi.org/10.1371/journal.pone.0261816)) and Artificial Anasazi (Axtell et al. 2002, in its NetLogo version).*
+
+*Previous: [Can History Be Simulated? A Weekly Experiment]({% post_url 2026-12-19-can-history-be-simulated %})*
