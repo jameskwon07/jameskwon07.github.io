@@ -1,0 +1,38 @@
+# Tells IndexNow (Bing, Naver, Yandex, Seznam and others; not Google) which pages changed.
+# Runs after a push that touches posts or pages, once GitHub Pages has finished building.
+# Run it by hand (workflow_dispatch) to submit every URL in sitemap.xml.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+      - "about.md"
+      - "index.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed URLs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: python3 .github/scripts/indexnow.py
