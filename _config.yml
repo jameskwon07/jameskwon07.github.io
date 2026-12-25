@@ -23,3 +23,8 @@ defaults:
       author: "James Kwon"
 header_pages:
   - about.md
+# Author profile: minima shows it in the footer, jekyll-seo-tag emits it as sameAs.
+github_username: jameskwon07
+social:
+  links:
+    - https://github.com/jameskwon07
