@@ -5,7 +5,8 @@ The key below is public by design: the same value is served at /<key>.txt on the
 which is how the search engines check that the submitter controls the host.
 
 - push:              submit the home page plus every post or page changed in the push
-- workflow_dispatch: submit every URL listed in the live sitemap.xml
+- workflow_dispatch: submit every URL listed in the live sitemap.xml, plus the URLs of the
+                     older Korean blog's sitemap at /coding-bridge/sitemap.xml (same host, same key)
 """
 import json
 import os
@@ -62,7 +63,14 @@ def sitemap_urls():
     status, body = fetch(SITE + "/sitemap.xml")
     if status != 200:
         sys.exit(f"sitemap.xml returned {status}")
-    return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
+    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
+    # The older blog lives under /coding-bridge/ on the same host and builds its own sitemap.
+    status, body = fetch(SITE + "/coding-bridge/sitemap.xml")
+    if status == 200:
+        urls += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
+    else:
+        print(f"/coding-bridge/sitemap.xml returned {status}; continuing without it")
+    return urls
 
 
 def changed_urls(before, after):

@@ -1,6 +1,6 @@
 # Tells IndexNow (Bing, Naver, Yandex, Seznam and others; not Google) which pages changed.
 # Runs after a push that touches posts or pages, once GitHub Pages has finished building.
-# Run it by hand (workflow_dispatch) to submit every URL in sitemap.xml.
+# Run it by hand (workflow_dispatch) to submit every URL in sitemap.xml and in /coding-bridge/sitemap.xml.
 name: IndexNow
 
 on:
