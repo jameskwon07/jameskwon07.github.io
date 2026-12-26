@@ -28,6 +28,10 @@ I take published simulations apart and ask four things about each one:
 
 ## How the posts are made
 
+I design and run the simulations with AI.
+
+In the posts, I write about how I get insights from the results.
+
 I write each post in Korean. AI translates it into English.
 
 I write one post a week.
