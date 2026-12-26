@@ -52,3 +52,5 @@ What is the implicit model in my mind, and how will I make it an explicit one?
 I will keep recording that process here.
 
 *Previous: [Can History Be Simulated? A Weekly Experiment]({% post_url 2026-12-19-can-history-be-simulated %})*
+
+*Next: [One World or Two Extremes? How My Simulated Societies Ended]({% post_url 2026-12-26-one-world-or-two-extremes %})*
