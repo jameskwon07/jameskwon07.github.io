@@ -3,7 +3,7 @@ layout: post
 title: "One World or Two Extremes? How My Simulated Societies Ended"
 description: "I wanted simulated societies to spread apart, but they kept converging. Then, in a model of opinions, two endings stood out: one shared extreme, or a split."
 date: 2026-12-26 12:00:00 +0900
-last_modified_at: 2026-12-26 13:55:00 +0900
+last_modified_at: 2026-12-26 14:44:00 +0900
 image:
   path: /assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png
   width: 1200
@@ -71,6 +71,8 @@ How can that be? Why? Is it because the rules are simple? Is this just what rand
 I am not the first to see endings like these. In 2002, Deffuant and colleagues asked ["How can extremism prevail?"](https://www.jasss.org/5/4/1.html) with a different model of opinion dynamics, one that started with a small share of extremists. They found three endings: the middle, both extremes, and a single extreme.
 
 I designed and ran these simulations with AI. Axelrod's model of culture is his design. I only ran it again. The numbers in the rules are examples. The results show what happens inside my rules. They do not prove that the real world works this way.
+
+The rules, settings, code and results are [on GitHub](https://github.com/jameskwon07/testing-ideas-with-simulation/tree/main/one-world-or-two-extremes), including what happened in each of the other attempts.
 
 ## Which world is more dangerous?
 
