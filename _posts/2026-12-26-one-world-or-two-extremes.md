@@ -3,6 +3,7 @@ layout: post
 title: "One World or Two Extremes? How My Simulated Societies Ended"
 description: "I wanted simulated societies to spread apart, but they kept converging. Then, in a model of opinions, two endings stood out: one shared extreme, or a split."
 date: 2026-12-26 12:00:00 +0900
+last_modified_at: 2026-12-26 13:55:00 +0900
 image:
   path: /assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png
   width: 1200
@@ -16,9 +17,11 @@ It was something I often heard from my father. The saying is 수신제가치국�
 
 I started with the family, and simulated what parents pass on to their children. The society kept converging to one number.
 
-But I didn't want to see it converge. I wanted to see it spread apart into many different results. So I ran one simulation after another.
+The world is complex. So I thought that in a simulation, too, uncertainty would keep growing, like the butterfly effect. But with simple rules, it converged easily. Did it converge because the rules were simple? Would the uncertainty grow if I made them more complex?
 
-Along the way, in a simulation of opinions, two kinds of worlds stood out: one where everyone gathers at the same extreme, and one that splits into two opposite extremes. In both, people mostly met their own camp. What separated them was what they leaned away from: a fixed middle, or the other camp.
+So I hoped it would go in the direction where uncertainty grows. I didn't want to see it converge. I wanted to see it spread apart into many different results. So I ran one simulation after another.
+
+Along the way, in a simulation of opinions, two kinds of worlds stood out: one where everyone gathers at the same extreme, and one that splits into two opposite extremes.
 
 ## Parents alone: every society ends at 13%
 
@@ -32,26 +35,17 @@ I started societies where 0%, 50% and 90% of people were the second kind. Within
 
 ## Children who influence each other: same rules, 13% or 91%
 
-Maybe the model was too simple because nobody interacted. So I let children who live within three homes of each other influence each other. Each society had 6,400 homes.
+Maybe the model was too simple because nobody interacted. So I let children who live near each other influence each other.
 
 When the influence was weak, the share of people who don't do their part still came back to about 13%. When it was strong, almost everyone became that kind. In between, the starting point decided. At one such strength, societies that started at 40% came back to about 13% in 15 of 16 runs. With the same rules, societies that started at 42% went to about 91% in all 16.
 
-![Line chart of the share of people who get into trouble or don't do their part. With identical rules, eight societies starting at 40% fall back to about 13%, and eight starting at 42% climb to about 91%.](/assets/images/one-world-or-two-extremes/same-rules-two-outcomes.png)
+![Line chart of the share of people who get into trouble or don't do their part. With identical rules, 15 of 16 societies starting at 40% fall back to about 13% and one climbs to about 91%. All 16 starting at 42% climb to about 91%.](/assets/images/one-world-or-two-extremes/same-rules-two-outcomes.png)
 
-*The chart shows eight other runs from each starting point, with the same rules.*
+Now there were two outcomes, 13% and 91%, but the starting point almost always decided between them. I wanted the result to be uncertain.
 
 ## What else I tried to make the results spread apart
 
-I tried these one at a time. Some of them needed a separate model.
-
-| What I tried | What happened |
-|---|---|
-| Shocks that hit everyone at once | The society kept moving. When each society had its own history of shocks, the gap between societies kept growing only if the shocks never faded. |
-| Advantage passed down in families | The gap between families kept growing only when all of it was inherited and people married only their equals. |
-| Overreaction to the previous generation | When the reaction was strong enough, the society swung back and forth without settling. |
-| New customs that keep arriving | The most popular custom kept changing, but the overall pattern stayed the same. |
-| Walls: people don't learn from those who share too little with them | In [Axelrod's 1997 model of culture](https://doi.org/10.1177/0022002797041002001), which I ran again, the walls could freeze the society into many pieces. In my family model, with the settings I chose first, they pulled it together. |
-| People who change the rules after seeing the results | Some versions settled. In others the rules piled up, froze, kept swinging, or split strict families from loose ones. |
+So I tried more, one at a time: shocks that hit everyone at once, advantage passed down in families, overreaction to the previous generation, new customs that keep arriving, walls between people who share too little, and people who change the rules after seeing the results. Some of them needed a separate model. One was [Axelrod's 1997 model of culture](https://doi.org/10.1177/0022002797041002001), which I ran again.
 
 Making a society keep moving was easy. Making it spread apart without end was hard.
 
@@ -64,17 +58,19 @@ So I gave each person an opinion from 0 to 100. People met in pairs and moved cl
 In many versions nobody went to the extremes. When almost everyone did, there were two endings. To see what separates them, I compared two societies of 200 people. Each had two camps, and about 90% of meetings were inside a person's own camp. The only difference was the rule for leaning. I ran each one 90 times.
 
 - **One world.** When two people on the same side of 50 meet, both lean further away from 50. In 82 of 90 runs, both camps ended at the same extreme. Which extreme it was changed from run to run. In the other 8, the camps split.
-- **Two extremes.** When two people from the same camp meet, both lean further away from the average of the other camp. With about 90% of meetings inside the camps, the two camps ended, on average, near opposite extremes in all 90 runs.
-
-Leaning away from the other camp was not enough by itself. When people met at random instead of mostly inside their own camp, the same rule brought everyone to the middle in all 90 runs.
+- **Two extremes.** When two people from the same camp meet, both lean further away from the average of the other camp. In all 90 runs, the two camps ended, on average, near opposite extremes.
 
 ![Two dot charts of opinions over 100 steps, one run of each society. Left, one world: camp A and camp B both end at 100. Right, two extremes: camp B ends near 100 and camp A near 0.](/assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png)
 
-*Each chart shows one run, for the first 100 steps. Every dot is a person, and gray is the start. The counts above are after 10,000 steps.*
+*Each chart shows one run, for the first 100 steps. Every dot is a person, and gray is the start. On the right, the rows of dots at 80 and 20 are people who have just met someone from the other camp. The counts in the text are after 10,000 steps.*
+
+Leaning away from the other camp was not enough by itself. When people met at random instead of mostly inside their own camp, the same rule brought everyone to the middle in all 90 runs.
+
+How can that be? Why? Is it because the rules are simple? Is this just what randomness does? It made me think that I need to study more, about simulation and about human relationships.
 
 I am not the first to see endings like these. In 2002, Deffuant and colleagues asked ["How can extremism prevail?"](https://www.jasss.org/5/4/1.html) with a different model of opinion dynamics, one that started with a small share of extremists. They found three endings: the middle, both extremes, and a single extreme.
 
-I designed and ran these simulations with AI, except the culture model in the table, which is Axelrod's. The numbers in the rules are examples, not measurements of real people. The results show what happens inside my rules. They do not prove that the real world works this way.
+I designed and ran these simulations with AI. Axelrod's model of culture is his design. I only ran it again. The numbers in the rules are examples. The results show what happens inside my rules. They do not prove that the real world works this way.
 
 ## Which world is more dangerous?
 
