@@ -1,0 +1,155 @@
+---
+layout: page
+title: "Try It: One World or Two Extremes"
+description: "Run a small opinion model in your browser. Change how often people meet inside their own camp and see where they end: the middle, one shared extreme, or polarization into two extremes."
+permalink: /try/one-world-or-two-extremes/
+last_modified_at: 2026-12-27 13:13:00 +0900
+image:
+  path: /assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png
+  width: 1200
+  height: 630
+  alt: "Two simulated societies: in one, both camps end at the same extreme; in the other, they split to opposite extremes."
+---
+<style>
+  #try-model fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  #try-model legend, #try-model .try-label { font-weight: 600; padding: 0; margin-bottom: 4px; display: block; }
+  #try-model .try-choice { display: inline-block; margin-right: 18px; }
+  #try-model input[type="range"] { width: 100%; max-width: 480px; display: block; margin: 4px 0; }
+  #try-model button { font: inherit; padding: 8px 14px; margin: 4px 8px 4px 0; border: 1px solid #1f2430; border-radius: 4px; background: #1f2430; color: #fff; cursor: pointer; }
+  #try-model button.try-second { background: #fff; color: #1f2430; }
+  #try-model button:disabled { opacity: 0.5; cursor: default; }
+  #try-model .try-note { color: #5b6270; font-size: 0.9em; margin: 2px 0 12px; }
+  #try-model .try-result { min-height: 4.5em; margin: 10px 0 6px; }
+  #try-model .try-result p { margin: 0; }
+  @media (max-width: 480px) { #try-model .try-result { min-height: 7.5em; } }
+  #try-model { margin-bottom: 24px; }
+  #try-dots { width: 100%; height: 190px; }
+  #try-lines { width: 100%; height: 220px; }
+  #try-model h3 { font-size: 1em; font-weight: 600; margin: 18px 0 6px; }
+  #try-model .try-chart { position: relative; width: 100%; }
+  #try-model canvas { display: block; }
+  #try-tip { position: absolute; top: 2px; transform: translateX(-50%); background: #1f2430; color: #fff; font-size: 0.8em; padding: 4px 8px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+  #try-tally { margin-top: 18px; }
+  #try-tally .try-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+  #try-tally .try-tile { flex: 1 1 110px; border: 1px solid #e4e6ea; border-radius: 4px; padding: 8px 12px; }
+  #try-tally .try-tile b { display: block; font-size: 1.6em; line-height: 1.2; }
+  .try-table-wrap { overflow-x: auto; }
+  .try-table-wrap table { font-size: 0.85em; min-width: 640px; }
+  .try-table-note { font-size: 0.9em; color: #5b6270; }
+  .try-table-wrap th, .try-table-wrap td { padding: 6px 10px; }
+</style>
+
+<p>Two hundred simulated people each hold an opinion from 0 to 100 and belong to camp A or camp B. Change how often they meet inside their own camp, and watch where they end up: in the middle, at one shared extreme, or split into two opposite extremes, which is often called polarization.</p>
+
+<p>This is the opinion model from the post <a href="{% post_url 2026-12-26-one-world-or-two-extremes %}">One World or Two Extremes? How My Simulated Societies Ended</a>, running in your browser.</p>
+
+<h2>Run the model</h2>
+
+<div id="try-model">
+  <p id="try-no-script">This page needs JavaScript to run the model. The results of my own runs are in the table below.</p>
+
+  <div id="try-ui" hidden>
+    <fieldset>
+      <legend>How people lean</legend>
+      <label class="try-choice"><input type="radio" name="try-rule" value="other" checked> Away from the other camp</label>
+      <label class="try-choice"><input type="radio" name="try-rule" value="middle"> Away from 50</label>
+    </fieldset>
+
+    <label class="try-label" for="try-share">How many people are paired inside their own camp</label>
+    <input type="range" id="try-share" min="0" max="100" step="1" value="80" aria-describedby="try-share-out">
+    <p class="try-note" id="try-share-out">80% of people are paired inside their own camp. About 89.5% of meetings are then inside a camp.</p>
+
+    <button type="button" id="try-run-one">Run one world</button>
+    <button type="button" id="try-run-many" class="try-second">Run 30 worlds</button>
+
+    <div class="try-result">
+      <p id="try-progress" aria-hidden="true"></p>
+      <p id="try-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <h3>Where everyone stands now</h3>
+    <div class="try-chart"><canvas id="try-dots" role="img" aria-label="Dot chart. Each dot is one person, placed by opinion from 0 on the left to 100 on the right. Camp A is the upper row, camp B the lower row. The text above the chart gives the camp averages."></canvas></div>
+
+    <h3>Average opinion of each camp, step by step</h3>
+    <div class="try-chart"><canvas id="try-lines" role="img" aria-label="Line chart of the average opinion of camp A and camp B over 10,000 steps. The steps are on a logarithmic scale. The text above the charts gives the final averages."></canvas><div id="try-tip" hidden></div></div>
+
+    <div id="try-tally" hidden>
+      <h3>How 30 worlds ended</h3>
+      <div class="try-tiles">
+        <div class="try-tile"><b id="try-n-middle"></b>middle</div>
+        <div class="try-tile"><b id="try-n-one"></b>one extreme</div>
+        <div class="try-tile"><b id="try-n-two"></b>two extremes</div>
+        <div class="try-tile"><b id="try-n-other"></b>other</div>
+      </div>
+      <p class="try-note" id="try-tally-progress" aria-hidden="true"></p>
+      <p class="try-note" id="try-tally-note" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <script>document.getElementById("try-no-script").hidden = true; document.getElementById("try-ui").hidden = false;</script>
+</div>
+
+<h2>What I saw when I moved the slider</h2>
+
+<p>I ran 21 settings of the slider 90 times each, with the Python version of the model. The counts are in the table below. They show what happens inside this model, with example numbers I set. They are not measurements of real people.</p>
+
+<p><strong>Lean away from the other camp.</strong> While up to about 65% of meetings were inside a camp (slider up to 30%), everyone ended in the middle, in all 90 runs. When 67% of meetings were inside a camp (slider at 35%), 81 of 90 runs ended with both camps at one shared extreme. From about 70% of meetings inside a camp (slider at 40%), the two camps ended apart from each other in most runs. From about 85% of meetings inside a camp (slider at 70%), both camp averages were within 10 points of opposite ends in all 90 runs.</p>
+
+<p><strong>Lean away from 50.</strong> While up to about 85% of meetings were inside a camp (slider up to 70%), everyone ended at one shared extreme in all 90 runs. Beyond that, more and more runs split into two extremes: 8 of 90 at 89.5% of meetings (slider at 80%), 39 at 94.5% (slider at 90%), and 83 when almost every meeting was inside a camp (slider at 100%).</p>
+
+<p class="try-table-note">Endings of 90 runs at each setting, after 10,000 steps. The gap is the distance between the two camp averages at the end, averaged over the 90 runs.</p>
+
+<div class="try-table-wrap" tabindex="0" role="region" aria-label="Endings at each setting">
+  <table>
+    <thead>
+      <tr><th>Paired inside own camp</th><th>Meetings inside a camp</th><th>Away from the other camp</th><th>Gap (other camp)</th><th>Away from 50</th><th>Gap (away from 50)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0%</td><td>50.0%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>5%</td><td>52.0%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>10%</td><td>54.5%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>15%</td><td>57.0%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>20%</td><td>59.5%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>25%</td><td>61.9%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>30%</td><td>64.5%</td><td>90 middle</td><td>0.0</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>35%</td><td>67.0%</td><td>1 middle, 81 one extreme, 8 other</td><td>2.8</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>40%</td><td>69.5%</td><td>13 one extreme, 77 other</td><td>50.5</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>45%</td><td>72.0%</td><td>1 one extreme, 89 other</td><td>67.6</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>50%</td><td>74.5%</td><td>90 other</td><td>74.1</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>55%</td><td>77.0%</td><td>9 two extremes, 81 other</td><td>78.8</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>60%</td><td>79.5%</td><td>61 two extremes, 29 other</td><td>82.8</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>65%</td><td>82.0%</td><td>88 two extremes, 2 other</td><td>85.7</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>70%</td><td>84.5%</td><td>90 two extremes</td><td>88.5</td><td>90 one extreme</td><td>0.0</td></tr>
+      <tr><td>75%</td><td>87.0%</td><td>90 two extremes</td><td>91.1</td><td>89 one extreme, 1 other</td><td>0.9</td></tr>
+      <tr><td>80%</td><td>89.5%</td><td>90 two extremes</td><td>93.4</td><td>82 one extreme, 8 two extremes</td><td>7.8</td></tr>
+      <tr><td>85%</td><td>92.0%</td><td>90 two extremes</td><td>95.1</td><td>73 one extreme, 17 two extremes</td><td>17.4</td></tr>
+      <tr><td>90%</td><td>94.5%</td><td>90 two extremes</td><td>96.6</td><td>51 one extreme, 39 two extremes</td><td>41.2</td></tr>
+      <tr><td>95%</td><td>97.0%</td><td>90 two extremes</td><td>98.3</td><td>29 one extreme, 61 two extremes</td><td>66.2</td></tr>
+      <tr><td>100%</td><td>99.6%</td><td>90 two extremes</td><td>99.8</td><td>7 one extreme, 83 two extremes</td><td>92.0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>The rules</h2>
+
+<ul>
+  <li>200 people. Each has an opinion from 0 to 100, starting around 50, and belongs to camp A or camp B for good. At the start the camps are only weakly tied to opinions.</li>
+  <li>In every step everyone meets one other person. The slider sets how many people are paired inside their own camp. The rest are paired at random.</li>
+  <li>In a meeting, each person moves 20% of the way to the other.</li>
+  <li>Some meetings also make both people lean further out, by 10% of the distance from their average to a reference point. Opinions stop at 0 and 100.
+    <ul>
+      <li><strong>Away from the other camp.</strong> Two people of the same camp both lean further away from the average of the other camp, if both are already on their own camp's side of it.</li>
+      <li><strong>Away from 50.</strong> Two people on the same side of 50 both lean further away from 50, whatever their camps.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>The endings are read after 10,000 steps. <strong>Middle</strong>: everyone is between 40 and 60. <strong>One extreme</strong>: everyone is within 10 points of the same end. <strong>Two extremes</strong>: the two camp averages are within 10 points of opposite ends. <strong>Other</strong>: none of these. In the table above, with the rule away from the other camp, almost all of the runs counted as other (373 of 376) were runs where the two camps had moved apart, by at least 26 points, but at least one camp average was still more than 10 points from its end.</p>
+
+<p>The numbers in the rules are examples I set, not measurements. The results show what happens inside these rules. They do not prove that the real world works this way.</p>
+
+<p>The page draws its own random numbers, so a single run here differs from a single run of the Python version. Over many runs the counts come out close, not identical. When I ran both versions 90 times at each of the 21 settings, under both rules, 30 of the 42 sets of counts were the same. The other 12 differed by at most 8 runs out of 90, at settings where the ending is a matter of chance. The code for both, and the results, are <a href="https://github.com/jameskwon07/testing-ideas-with-simulation/tree/main/one-world-or-two-extremes">on GitHub</a>. I designed and built this page with AI.</p>
+
+<p><em>James Kwon, 2026-12-27. <a href="{{ '/about/' | relative_url }}">Who I am and how these posts are made</a></em></p>
+
+<script src="{{ '/assets/js/one-world-or-two-extremes-model.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/one-world-or-two-extremes-page.js' | relative_url }}"></script>

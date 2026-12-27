@@ -1,9 +1,9 @@
 ---
 layout: post
 title: "One World or Two Extremes? How My Simulated Societies Ended"
-description: "I wanted simulated societies to spread apart, but they kept converging. Then, in a model of opinions, two endings stood out: one shared extreme, or a split."
+description: "I wanted simulated societies to spread apart, but they kept converging. Then, in a model of opinions, two endings stood out: one shared extreme, or polarization into two extremes."
 date: 2026-12-26 12:00:00 +0900
-last_modified_at: 2026-12-26 14:44:00 +0900
+last_modified_at: 2026-12-27 13:13:00 +0900
 image:
   path: /assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png
   width: 1200
@@ -58,7 +58,7 @@ So I gave each person an opinion from 0 to 100. People met in pairs and moved cl
 In many versions nobody went to the extremes. When almost everyone did, there were two endings. To see what separates them, I compared two societies of 200 people. Each had two camps, and about 90% of meetings were inside a person's own camp. The only difference was the rule for leaning. I ran each one 90 times.
 
 - **One world.** When two people on the same side of 50 meet, both lean further away from 50. In 82 of 90 runs, both camps ended at the same extreme. Which extreme it was changed from run to run. In the other 8, the camps split.
-- **Two extremes.** When two people from the same camp meet, both lean further away from the average of the other camp. In all 90 runs, the two camps ended, on average, near opposite extremes.
+- **Two extremes.** When two people from the same camp meet, both lean further away from the average of the other camp. In all 90 runs, the two camps ended, on average, near opposite extremes. A split into two opposite extremes like this is often called polarization.
 
 ![Two dot charts of opinions over 100 steps, one run of each society. Left, one world: camp A and camp B both end at 100. Right, two extremes: camp B ends near 100 and camp A near 0.](/assets/images/one-world-or-two-extremes/one-world-or-two-extremes.png)
 
@@ -72,7 +72,7 @@ I am not the first to see endings like these. In 2002, Deffuant and colleagues a
 
 I designed and ran these simulations with AI. Axelrod's model of culture is his design. I only ran it again. The numbers in the rules are examples. The results show what happens inside my rules. They do not prove that the real world works this way.
 
-The rules, settings, code and results are [on GitHub](https://github.com/jameskwon07/testing-ideas-with-simulation/tree/main/one-world-or-two-extremes), including what happened in each of the other attempts.
+The rules, settings, code and results are [on GitHub](https://github.com/jameskwon07/testing-ideas-with-simulation/tree/main/one-world-or-two-extremes), including what happened in each of the other attempts. You can also [try this opinion model in your browser]({{ "/try/one-world-or-two-extremes/" | relative_url }}): change how often people meet inside their own camp, and watch the ending change.
 
 ## Which world is more dangerous?
 
